@@ -1,0 +1,14 @@
+/* Shared language navigation: works without JavaScript and keeps page context. */
+.language-picker{position:relative;font-size:14px;flex-shrink:0}
+.language-picker summary{cursor:pointer;list-style:none;padding:8px 12px;border:1px solid var(--line,#bdcfdf);border-radius:8px;background:#fff;color:var(--ink)}
+.language-picker summary::-webkit-details-marker{display:none}
+.language-picker ul{position:absolute;inset-inline-end:0;top:100%;z-index:20;list-style:none;margin:6px 0 0;padding:6px;background:#fff;border:1px solid #bdcfdf;border-radius:10px;box-shadow:0 10px 30px #17344f20;min-width:200px;max-height:60vh;overflow:auto}
+.language-picker li a{display:block;padding:9px 12px;white-space:nowrap;border-radius:5px;color:var(--ink)}
+.language-picker a:hover,.language-picker a[aria-current=true]{background:#edf4fa}
+a:focus-visible,summary:focus-visible{outline:3px solid #176fae;outline-offset:3px}
+html[dir=rtl] body{text-align:right}html[dir=rtl] .plans th,html[dir=rtl] .plans td{text-align:right}
+html[dir=rtl] .notes-card ul{padding-left:0;padding-right:1.3em}
+html[dir=rtl] h1,html[dir=rtl] h2,html[lang=th] h1,html[lang=th] h2{letter-spacing:normal;line-height:1.4}
+html[dir=rtl] h1 em,html[lang^=zh] h1 em,html[lang=ja] h1 em,html[lang=ko] h1 em,html[lang=th] h1 em{font-family:inherit;font-style:normal}
+.notes-card{overflow-wrap:anywhere}.notes-card a{color:#176fae;text-decoration:underline}.notes-card .contact{display:inline-block;padding:12px 0}
+@media(max-width:700px){header nav{flex-wrap:wrap;gap:12px}.language-picker{margin-inline-start:0}.plans{padding-inline:20px}.plans table{font-size:14px}.plans th,.plans td{padding:12px 8px}html[dir=rtl] .closing-actions{text-align:right}}
