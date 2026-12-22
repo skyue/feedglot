@@ -33,7 +33,10 @@ for page in ['home','roadmap','changelog','support']:
    elif u.fragment and target.suffix=='.html':
     q=Inspect();q.feed(target.read_text())
     if u.fragment not in q.ids:errors.append(f'{path.name}: missing anchor {link}')
+  if page=='home':
+   if s.count('<article>')!=4 or 'href="'+filename('changelog',code)+'#v2"' not in s or 'property="og:image"' not in s:errors.append(f'{path.name}: incomplete 2.0 home')
   if page=='changelog':
+   if '2.0.0 · Build 132' not in s or '1.3.2 · Build 116' not in s:errors.append(f'{path.name}: release missing')
    if s.count('notes-card')!=(ROOT/'templates/changelog.html').read_text().count('notes-card'):errors.append(f'{path.name}: historical releases missing')
 if errors:raise SystemExit('\n'.join(errors))
-print('PASS: 56 pages, 14 languages, RTL, page-preserving language menus, SEO alternates, local links/anchors, and 8 historical releases per changelog.')
+print('PASS: 56 pages, 14 languages, RTL, page-preserving language menus, SEO alternates, local links/anchors, and complete release history.')

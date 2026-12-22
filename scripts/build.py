@@ -38,7 +38,7 @@ COMBINATIONS={
  'Explore article translation with Feedglot Pro. Choose Apple on-device translation or connect DeepSeek with your own API key.':['Title translation is always free and unlimited.','Body translation requires Feedglot Pro.','Apple Translation (On-Device)'],
  'Use Apple’s on-device translation, or bring your own API key for DeepSeek.':['Apple on-device translation','%@ API Key']
 }
-INVARIANT={'中文','RSS','Atom','Feedglot','Pro','Mac','iOS','iPad','iPhone','Mac and iOS','RSS & Atom','OPML','Hello, world.','你好，世界。','Bonjour, le monde.','01 — MAC','US$0','US$5.99','↗','↔','·','© 2026 Feedglot','Feedglot Pro'}
+INVARIANT={'Feedglot 2.0 ↗','AGENT · macOS · PRO','Agent · macOS · Pro','›','中文','RSS','Atom','Feedglot','Pro','Mac','iOS','iPad','iPhone','Mac and iOS','RSS & Atom','OPML','Hello, world.','你好，世界。','Bonjour, le monde.','01 — MAC','US$0','US$5.99','↗','↔','·','© 2026 Feedglot','Feedglot Pro'}
 missing=set()
 def translate(text,code):
  key=unescape(text.strip())
@@ -98,6 +98,8 @@ def render(source,code,page):
   s=re.sub(r'href="'+re.escape(old)+r'(?:#(?:english|zh-Hans))?"','href="'+filename(p,code)+'"',s)
  s=s.replace('href="./#experience"','href="'+filename('home',code)+'#experience"').replace('href="./"','href="'+filename('home',code)+'"').replace('href="zh.html"','href="'+filename('home',code)+'"')
  if page!='home':s=s.replace('href="#experience"','href="'+filename('home',code)+'#experience"')
+ if page=='home':
+  s=s.replace('href="changelog.html#v2"', 'href="'+filename('changelog',code)+'#v2"')
  # Restore selector targets after the generic link rewrite.
  s=re.sub(r'<details class="language-picker">.*?</details>',selector(page,code),s,flags=re.S)
  # Do not force Chinese App Store region for international visitors.
@@ -109,6 +111,14 @@ def render(source,code,page):
   s=re.sub(r'alt="[^"]*"',lambda m:'alt="Feedglot"' if m[0]!='alt=""' else m[0],s)
   s=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="'+escape(translate('Feedglot brings your RSS feeds and article translation into one calm place.',code),quote=True)+'">',s)
   s=re.sub(r'(<(?:h2|span)\b[^>]*?) lang="en"', r'\1', s)
+ if page=='home':
+  desc=escape(translate('Follow RSS feeds, save web articles and read them later with bilingual translation.',code),quote=True)
+  title=escape({'en':'Feedglot – Bilingual RSS Reader, Read Later & Web Clipper','zh-Hans':'Feedglot - 支持沉浸式翻译的 RSS 阅读器与稍后阅读工具'}.get(code,'Feedglot · RSS · '+translate('My Collection',code)+' · '+translate('Read Later',code)))
+  url='https://skyue.github.io/feedglot/'
+  s=re.sub('<title>.*?</title>',f'<title>{title}</title>',s)
+  s=re.sub('<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',s)
+  meta={'title':title,'description':desc,'type':'website','url':url+filename(page,code),'image':url+'assets/mac.jpg'}
+  s=s.replace('</head>',''.join(f'<meta property="og:{k}" content="{v}">' for k,v in meta.items())+'</head>')
  return '\n'.join(line.rstrip() for line in s.splitlines())+'\n'
 
 def main():

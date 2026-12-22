@@ -91,3 +91,35 @@ html[dir=rtl] h1 em,html[lang^=zh] h1 em,html[lang=ja] h1 em,html[lang=ko] h1 em
 .notes-card{overflow-wrap:anywhere}.notes-card a{color:#176fae;text-decoration:underline}.notes-card .contact{display:inline-block;padding:12px 0}
 @media(max-width:700px){header nav{flex-wrap:wrap;gap:12px}.language-picker{margin-inline-start:0}.plans{padding-inline:20px}.plans table{font-size:14px}.plans th,.plans td{padding:12px 8px}html[dir=rtl] .closing-actions{text-align:right}}
 .translation{direction:ltr;unicode-bidi:isolate}
+
+/* Feedglot 2 */
+.hero a.eyebrow {display:inline-flex;align-items:center;border-radius:30px;background:#e5f2ff;padding:9px 16px;color:#165b91;text-decoration:none}
+.hero a.eyebrow:hover {background:#cce8ff}
+.continuity,.companion {margin-top:68px;border-top:1px solid #c5d5e3;padding-top:44px}
+.continuity {display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:6%}
+.continuity p:not(.eyebrow),.companion p {line-height:1.8;color:var(--muted);max-width:78ch}
+.screens {display:flex;align-items:end;direction:ltr;padding:6% 4%;background:linear-gradient(135deg,#e6f3fd,#f3f7fb);border-radius:24px}
+.screens img {width:84%;border:5px solid #253849;border-radius:14px;box-shadow:0 9px 22px #25446126}
+.screens img+img {width:29%;margin-left:-13%;transform:translateY(6%);border-width:4px}
+.features article .number {font-variant-numeric:tabular-nums}
+.features .tags {align-items:center}
+.features .tags span {max-width:100%;overflow-wrap:anywhere}
+.plans th,.plans td,.features article,.companion,.continuity>div {min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.continuity{grid-template-columns:1fr;gap:26px}.continuity,.companion{margin-top:44px;padding-top:30px}.screens img{border-width:3px}}
+@media(max-width:900px){
+ header {height:auto;min-height:72px;flex-wrap:wrap;gap:14px;padding:16px 20px}
+ header nav {display:flex;flex-wrap:wrap;gap:12px;max-width:100%;font-size:13px}
+ header nav .language-picker {margin-inline-start:auto}
+ .hero h1,.hero .intro,.download-buttons .button,footer {overflow-wrap:anywhere;white-space:normal}
+ .download-buttons .button {max-width:100%;min-width:0}
+ footer,footer>div {flex-wrap:wrap}
+}
+@media(max-width:520px){
+ header nav {width:100%;justify-content:flex-start}
+ header nav .language-picker {position:absolute;inset-inline-end:20px;top:15px}
+ header {position:relative}
+ .hero h1 {font-size:clamp(30px,9vw,42px);letter-spacing:-.03em;line-height:1.22}
+ .hero .intro {font-size:16px;line-height:1.7}
+ .hero .download-buttons .button {width:min(100%,290px)}
+}
+.companion blockquote {margin:22px 0;padding:16px 20px;border-inline-start:3px solid #4797ce;background:#eaf3fb;color:#224968;line-height:1.7}
